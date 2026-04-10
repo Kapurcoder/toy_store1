@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+<h2>Toy Store 🧸</h2>
+<a href="/">Home</a>
+<a href="/products">Products</a>
+<a href="/login">Login</a>
+</nav>
+
+<div class="container">
+<h1>Our Toys</h1>
+
+<div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+{% for product in products %}
+<div style="background:white; padding:10px; border-radius:10px;">
+<img src="{{ url_for('static', filename='images/' + product[3]) }}" width="150">
+<h3>{{ product[1] }}</h3>
+<p>₹{{ product[2] }}</p>
+<button>Add to Cart</button>
+</div>
+{% endfor %}
+</div>
+
+</div>
+
+</body>
+</html>
